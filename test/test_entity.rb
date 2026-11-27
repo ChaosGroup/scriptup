@@ -67,7 +67,7 @@ class TestEntity < Minitest::Test
   end
 
   def test_persistent_id
-    assert_equal(35_379, @entity.persistent_id)
+    assert_equal(Fixtures.heather_persistent_id, @entity.persistent_id)
   end
 
   def test_model

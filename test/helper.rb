@@ -1,8 +1,9 @@
 require 'minitest/autorun'
 require 'sketchup'
 require 'tmpdir'
+require_relative 'fixtures'
 
-TEST_RESOURCES = ENV.fetch('TEST_RESOURCES') { File.expand_path('../test-resources', __dir__) }
+TEST_RESOURCES = Fixtures.generate
 
 module ScriptupTestHelper
   def open_model(file = 'Untitled.skp')

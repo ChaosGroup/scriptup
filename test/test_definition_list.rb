@@ -4,7 +4,7 @@ class TestDefinitionList < Minitest::Test
   UNSUPPORTED = %i[load_from_url add_observer remove_observer].freeze # no C API
 
   def setup
-    Sketchup.open_file("#{ENV['TEST_RESOURCES']}/Untitled.skp")
+    Sketchup.open_file("#{TEST_RESOURCES}/Untitled.skp")
     @definitions = Sketchup.active_model.definitions
   end
 
@@ -21,7 +21,7 @@ class TestDefinitionList < Minitest::Test
     }
     assert_equal('Heather', Sketchup.active_model.definitions['Heather'].name)
     assert_equal('Heather', Sketchup.active_model.definitions[0].name)
-    assert_equal('Heather', Sketchup.active_model.definitions['0BRlipAQn5NfsR9CLTgK7v'].name)
+    assert_equal('Heather', Sketchup.active_model.definitions[Fixtures.heather_guid].name)
   end
 
   def test_add
@@ -57,9 +57,9 @@ class TestDefinitionList < Minitest::Test
 
   def test_load
     assert_raises(StandardError) {
-      @definitions.load("#{ENV['TEST_RESOURCES']}/Untitled.skp")
+      @definitions.load("#{TEST_RESOURCES}/Untitled.skp")
     }
-    assert_instance_of(Sketchup::ComponentDefinition, @definitions.load("#{ENV['TEST_RESOURCES']}/Heather.skp"))
+    assert_instance_of(Sketchup::ComponentDefinition, @definitions.load("#{TEST_RESOURCES}/Heather.skp"))
   end
 
   def test_remove
@@ -86,12 +86,12 @@ class TestDefinitionList < Minitest::Test
   end
 
   def test_load_allow_newer
-    definition = @definitions.load("#{ENV['TEST_RESOURCES']}/Heather.skp", allow_newer: true)
+    definition = @definitions.load("#{TEST_RESOURCES}/Heather.skp", allow_newer: true)
     assert_instance_of(Sketchup::ComponentDefinition, definition)
   end
 
   def test_import
-    assert_instance_of(Sketchup::ComponentDefinition, @definitions.import("#{ENV['TEST_RESOURCES']}/Heather.skp"))
+    assert_instance_of(Sketchup::ComponentDefinition, @definitions.import("#{TEST_RESOURCES}/Heather.skp"))
     assert_raises(NotImplementedError) { @definitions.import('model.dae') }
   end
 

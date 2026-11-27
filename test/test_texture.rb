@@ -3,9 +3,9 @@ require_relative 'helper'
 class TestTexture < Minitest::Test
 
   def setup
-    Sketchup.open_file("#{ENV['TEST_RESOURCES']}/Untitled.skp")
+    Sketchup.open_file("#{TEST_RESOURCES}/Untitled.skp")
     @material = Sketchup.active_model.materials['Heather_Shirt']
-    @material.texture = "#{ENV['TEST_RESOURCES']}/texture_map.png"
+    @material.texture = "#{TEST_RESOURCES}/texture_map.png"
     @texture = @material.texture
   end
 

@@ -4,7 +4,7 @@ class TestMaterial < Minitest::Test
   UNSUPPORTED = %i[write_thumbnail].freeze # no C API
 
   def setup
-    Sketchup.open_file("#{ENV['TEST_RESOURCES']}/Untitled.skp")
+    Sketchup.open_file("#{TEST_RESOURCES}/Untitled.skp")
     @material = Sketchup.active_model.materials['Heather_Shirt']
   end
 
@@ -105,7 +105,7 @@ class TestMaterial < Minitest::Test
   def test_texture
     refute(@material.texture)
     @material.texture = "#{__dir__}/texture_map.png"
-    assert_instance_of(String, @material.texture = "#{ENV['TEST_RESOURCES']}/texture_map.png")
+    assert_instance_of(String, @material.texture = "#{TEST_RESOURCES}/texture_map.png")
     assert_instance_of(Sketchup::Texture, @material.texture)
     refute(@material.texture = nil)
     refute(@material.texture)
@@ -153,7 +153,7 @@ class TestMaterial < Minitest::Test
   end
 
   def test_normal
-    @material.normal_texture = "#{ENV['TEST_RESOURCES']}/texture_map.png" # enabling needs a texture
+    @material.normal_texture = "#{TEST_RESOURCES}/texture_map.png" # enabling needs a texture
     @material.normal_enabled = true
     assert(@material.normal_enabled?)
     @material.normal_scale = 2.0
@@ -164,7 +164,7 @@ class TestMaterial < Minitest::Test
   end
 
   def test_ambient_occlusion
-    @material.ao_texture = "#{ENV['TEST_RESOURCES']}/texture_map.png" # enabling needs a texture
+    @material.ao_texture = "#{TEST_RESOURCES}/texture_map.png" # enabling needs a texture
     @material.ao_enabled = true
     assert(@material.ao_enabled?)
     @material.ao_strength = 0.75
@@ -172,7 +172,7 @@ class TestMaterial < Minitest::Test
   end
 
   def test_pbr_textures
-    path = "#{ENV['TEST_RESOURCES']}/texture_map.png"
+    path = "#{TEST_RESOURCES}/texture_map.png"
     %i[metallic_texture roughness_texture normal_texture ao_texture].each do |name|
       assert_nil(@material.public_send(name), name)
       assert_equal(path, @material.public_send("#{name}=", path))

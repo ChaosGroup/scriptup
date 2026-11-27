@@ -5,7 +5,7 @@ class TestMaterialsList < Minitest::Test
   UNSUPPORTED = %i[current current= purge_unused add_observer remove_observer].freeze
 
   def setup
-    Sketchup.open_file("#{ENV['TEST_RESOURCES']}/Untitled.skp")
+    Sketchup.open_file("#{TEST_RESOURCES}/Untitled.skp")
     @materials = Sketchup.active_model.materials
   end
 
@@ -15,7 +15,7 @@ class TestMaterialsList < Minitest::Test
 
   def test_get
     assert_raises(IndexError) {
-      Sketchup.active_model.materials[19]
+      Sketchup.active_model.materials[Fixtures::MATERIALS.size]
     }
     assert_raises(TypeError) {
       Sketchup.active_model.materials[Object.new]
@@ -30,7 +30,7 @@ class TestMaterialsList < Minitest::Test
       assert_instance_of(Sketchup::Material, material)
       counter += 1
     }, @materials)
-    assert_equal(19, counter)
+    assert_equal(Fixtures::MATERIALS.size, counter)
   end
 
   def test_unsupported
@@ -38,9 +38,9 @@ class TestMaterialsList < Minitest::Test
   end
 
   def test_counts
-    assert_equal(19, @materials.length)
-    assert_equal(19, @materials.size)
-    assert_equal(19, @materials.count)
+    assert_equal(Fixtures::MATERIALS.size, @materials.length)
+    assert_equal(Fixtures::MATERIALS.size, @materials.size)
+    assert_equal(Fixtures::MATERIALS.size, @materials.count)
   end
 
   def test_at
@@ -52,7 +52,7 @@ class TestMaterialsList < Minitest::Test
     material = @materials.add('Brick')
     assert_instance_of(Sketchup::Material, material)
     assert_equal('Brick', material.name)
-    assert_equal(20, @materials.length)
+    assert_equal(Fixtures::MATERIALS.size + 1, @materials.length)
     assert_equal('Brick1', @materials.add('Brick').name, 'names are made unique')
     assert_raises(TypeError) { @materials.add(1) }
   end
@@ -68,12 +68,12 @@ class TestMaterialsList < Minitest::Test
       saved = @materials.add('ToLoad')
       saved.save_as(path)
       assert(@materials.remove(saved))
-      assert_equal(19, @materials.length)
+      assert_equal(Fixtures::MATERIALS.size, @materials.length)
       loaded = @materials.load(path)
       assert_instance_of(Sketchup::Material, loaded)
-      assert_equal(20, @materials.length)
+      assert_equal(Fixtures::MATERIALS.size + 1, @materials.length)
       assert(@materials.remove(loaded))
-      assert_equal(19, @materials.length)
+      assert_equal(Fixtures::MATERIALS.size, @materials.length)
     end
     assert_raises(ArgumentError) { @materials.load('/does/not/exist.skm') }
     assert_raises(TypeError) { @materials.remove('x') }

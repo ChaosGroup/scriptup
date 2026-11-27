@@ -3,7 +3,7 @@ require_relative 'helper'
 class TestAttributeDictionary < Minitest::Test
 
   def setup
-    Sketchup.open_file("#{ENV['TEST_RESOURCES']}/Untitled.skp")
+    Sketchup.open_file("#{TEST_RESOURCES}/Untitled.skp")
     @attribute_dictionary = Sketchup.active_model.attribute_dictionaries['GeoReference']
   end
 

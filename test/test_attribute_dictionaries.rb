@@ -3,7 +3,7 @@ require_relative 'helper'
 class TestAttributeDictionaries < Minitest::Test
 
   def setup
-    Sketchup.open_file("#{ENV['TEST_RESOURCES']}/Untitled.skp")
+    Sketchup.open_file("#{TEST_RESOURCES}/Untitled.skp")
     @attribute_dictionaries = Sketchup.active_model.attribute_dictionaries
   end
 
@@ -18,7 +18,7 @@ class TestAttributeDictionaries < Minitest::Test
   end
 
   def test_count
-    assert_equal(3, @attribute_dictionaries.count)
+    assert_equal(Fixtures::MODEL_DICTIONARIES.size, @attribute_dictionaries.count)
   end
 
   def test_delete
@@ -33,11 +33,11 @@ class TestAttributeDictionaries < Minitest::Test
   end
 
   def test_length
-    assert_equal(3, @attribute_dictionaries.length)
+    assert_equal(Fixtures::MODEL_DICTIONARIES.size, @attribute_dictionaries.length)
   end
 
   def test_size
-    assert_equal(3, @attribute_dictionaries.size)
+    assert_equal(Fixtures::MODEL_DICTIONARIES.size, @attribute_dictionaries.size)
   end
 
 end
