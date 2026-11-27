@@ -2,8 +2,6 @@ require 'bundler/setup'
 require 'rake/extensiontask'
 require 'rake/testtask'
 require 'rake/clean'
-require 'json'
-require_relative 'package'
 
 Bundler.setup
 
@@ -15,15 +13,6 @@ CLEAN.include 'lib/sketchup.bundle', 'lib/sketchup.so', 'Makefile', 'tmp', '*.o'
 Rake::ExtensionTask.new 'sketchup' do |ext|
   ext.lib_dir = 'lib'
   ext.ext_dir = 'ext'
-end
-
-task :download do
-  JSON.parse(File.read("#{__dir__}/packages.json"), symbolize_names: true).each { |package_name, package_info|
-    path = "#{__dir__}/#{package_name}"
-    next if File.exist?(path)
-    puts "Fetching #{package_name} => #{package_info}"
-    Package.new(**package_info).download(path)
-  }
 end
 
 task :compile do
@@ -39,7 +28,7 @@ end
 
 desc 'Fail if the extension calls SketchUp C API functions the SDK library does not export (macOS)'
 task check_symbols: :compile do
-  library = "#{__dir__}/sketchup-sdk-mac/SketchUpAPI.framework/Versions/A/SketchUpAPI"
+  library = "#{__dir__}/sketchup-sdk/SketchUpAPI.framework/Versions/A/SketchUpAPI"
   used = `nm -u #{__dir__}/lib/sketchup.bundle`.split.grep(/\A_SU/)
   exported = `nm -gU #{library}`.lines.map { |l| l.split.last }
   missing = used - exported
@@ -47,7 +36,7 @@ task check_symbols: :compile do
   puts "All #{used.size} SketchUp API functions are exported"
 end
 
-task default: [:download, :compile, :test]
+task default: [:compile, :test]
 
 namespace :rbs do
   rbs_bundle = lambda do |cmd|

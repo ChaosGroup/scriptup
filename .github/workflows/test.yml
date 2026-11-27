@@ -12,9 +12,16 @@ on:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      packages: read
     strategy:
       matrix:
-        os: [macos-latest, windows-latest]
+        include:
+          - os: macos-latest
+            sdk: sketchup-sdk-mac:2026.0.428
+          - os: windows-latest
+            sdk: sketchup-sdk-win:2026.0.429
 
     steps:
     - name: Checkout code
@@ -24,6 +31,16 @@ jobs:
       uses: ruby/setup-ruby@v1
       with:
         ruby-version: '2.7'  # Specify your Ruby version
+
+    - name: Set up oras
+      uses: oras-project/setup-oras@v1
+
+    - name: Fetch SketchUp SDK
+      shell: bash
+      run: |
+        echo "${{ secrets.GITHUB_TOKEN }}" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
+        oras pull "ghcr.io/chaosgroup/scriptup/${{ matrix.sdk }}" -o "$RUNNER_TEMP/sdk"
+        echo "SKETCHUP_SDK_PATH=$RUNNER_TEMP/sdk/package.zip" >> "$GITHUB_ENV"
 
     - name: Install dependencies
       run: |

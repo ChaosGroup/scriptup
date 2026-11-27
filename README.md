@@ -2,6 +2,18 @@
 
 Ruby bindings for the SketchUp C API that mimic the SketchUp [Ruby API](https://ruby.sketchup.com), so extension tests can run outside SketchUp. macOS and Windows.
 
+## Installation
+
+The SketchUp C API SDK isn't bundled. Download the SDK zip for your platform from https://extensions.sketchup.com/sketchup-sdk and point the build at it:
+
+```sh
+SKETCHUP_SDK_PATH=/path/to/sdk.zip gem install scriptup
+# or
+SKETCHUP_SDK_URL=https://host/sdk.zip SKETCHUP_SDK_TOKEN=... gem install scriptup  # token is optional, sent as a bearer token
+```
+
+The zip is extracted to `sketchup-sdk/` on the first build; delete it to switch SDKs.
+
 ## Status (SketchUp 2026.0 API)
 
 Everything the standalone C API can support is implemented and tested: the Geom classes, Length, entities and geometry, components and groups, tags, materials and textures, images, annotations, scenes, styles, cameras, rendering/shadow options, classifications and environments.
@@ -22,8 +34,10 @@ The bindings follow RBS generated from the Ruby API docs (`scripts/rbs/`, shippe
 ## Development
 
 ```sh
-bundle exec rake               # download SDK, compile, test
+bundle exec rake               # compile, test (needs SKETCHUP_SDK_PATH or SKETCHUP_SDK_URL)
 bundle exec rake rbs           # generate and validate RBS
 bundle exec rake rbs:coverage  # implemented vs. Ruby API, per class
 bundle exec rake check_symbols # C API calls the SDK library doesn't export
 ```
+
+CI pulls the SDK from this repo's private GitHub container registry packages.
