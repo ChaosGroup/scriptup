@@ -31,8 +31,9 @@ end
 
 def extract(zip, destination)
   FileUtils.mkdir_p(destination)
-  # ditto keeps the framework's symlinks on macOS; Windows' tar reads zips.
-  ok = MAC ? system('ditto', '-x', '-k', zip, destination) : system('tar', '-xf', zip, '-C', destination)
+  # ditto keeps the framework's symlinks on macOS; Windows' bsdtar reads zips (MSYS's GNU tar doesn't).
+  tar = File.join(ENV.fetch('SystemRoot', 'C:/Windows'), 'System32', 'tar.exe')
+  ok = MAC ? system('ditto', '-x', '-k', zip, destination) : system(tar, '-xf', zip, '-C', destination)
   abort "Failed to extract the SketchUp SDK from #{zip}" unless ok
 end
 
