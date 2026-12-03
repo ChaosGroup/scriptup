@@ -74,7 +74,7 @@ VALUE su_ruby_from_typed_value(SUTypedValueRef value)
 	{
 		case SUTypedValueType_Byte:
 		{
-			char byte = 0;
+			uint8_t byte = 0;
 			SUTypedValueGetByte(value, &byte);
 			return INT2FIX(byte);
 		}
