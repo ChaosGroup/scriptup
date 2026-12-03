@@ -53,7 +53,7 @@ class TestMaterialsList < Minitest::Test
     assert_instance_of(Sketchup::Material, material)
     assert_equal('Brick', material.name)
     assert_equal(Fixtures::MATERIALS.size + 1, @materials.length)
-    assert_equal('Brick1', @materials.add('Brick').name, 'names are made unique')
+    assert_match(/\ABrick#?1\z/, @materials.add('Brick').name, 'names are made unique')
     assert_raises(TypeError) { @materials.add(1) }
   end
 

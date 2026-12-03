@@ -19,9 +19,9 @@ jobs:
       matrix:
         include:
           - os: macos-latest
-            sdk: sketchup-sdk-mac:2026.0.428
+            sdk: sketchup-sdk-mac:2027.0.264
           - os: windows-latest
-            sdk: sketchup-sdk-win:2026.0.429
+            sdk: sketchup-sdk-win:2027.0.264
 
     steps:
     - name: Checkout code
