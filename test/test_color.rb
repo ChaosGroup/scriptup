@@ -1,10 +1,9 @@
-require 'minitest/autorun'
-require 'sketchup'
+require_relative 'helper'
 
 class TestColor < Minitest::Test
 
   def setup
-    Sketchup.open_file("#{ENV['TEST_RESOURCES']}/Untitled.skp")
+    Sketchup.open_file("#{TEST_RESOURCES}/Untitled.skp")
     @color = Sketchup.active_model.materials['Heather_Shirt'].color
   end
 

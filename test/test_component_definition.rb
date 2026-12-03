@@ -8,7 +8,7 @@ class TestComponentDefinition < Minitest::Test
                    add_observer remove_observer].freeze
 
   def setup
-    Sketchup.open_file("#{ENV['TEST_RESOURCES']}/Untitled.skp")
+    Sketchup.open_file("#{TEST_RESOURCES}/Untitled.skp")
     @definition = Sketchup.active_model.definitions.find { |d| d.name == 'Heather' }
   end
 
@@ -18,7 +18,7 @@ class TestComponentDefinition < Minitest::Test
 
   def test_spaceship_operator
     assert_equal(0, @definition <=> @definition)
-    box_definition = Sketchup.active_model.definitions.find { |d| d.name == 'Group#1' }
+    box_definition = Sketchup.active_model.definitions.find(&:group?)
     assert_equal(1, @definition <=> box_definition)
     assert_equal(-1, box_definition <=> @definition)
     assert_nil(@definition <=> 42)
@@ -27,7 +27,7 @@ class TestComponentDefinition < Minitest::Test
   def test_equals
     assert(@definition == @definition)
     assert(@definition == Sketchup.active_model.definitions.find { |d| d.name == 'Heather' })
-    box_definition = Sketchup.active_model.definitions.find { |d| d.name == 'Group#1' }
+    box_definition = Sketchup.active_model.definitions.find(&:group?)
     refute(@definition == box_definition)
     refute(@definition == Object.new)
   end
@@ -46,7 +46,7 @@ class TestComponentDefinition < Minitest::Test
   end
 
   def test_description
-    assert_equal('Heather is a software engineer at SketchUp. In her free time, she’s an extreme gardener and cheesemaker who relaxes by traveling mountains by hand and foot, ice axe, skis and bicycle. Heather is a proud cat lady and animal advocate.', @definition.description)
+    assert_equal(Fixtures::DESCRIPTION, @definition.description)
     assert_equal('Test Description', @definition.description = 'Test Description')
     assert_equal('Test Description', @definition.description)
     assert_raises(TypeError) {
@@ -63,12 +63,12 @@ class TestComponentDefinition < Minitest::Test
 
   def test_group?
     refute(@definition.group?)
-    box_definition = Sketchup.active_model.definitions.find { |d| d.name == 'Group#1' }
+    box_definition = Sketchup.active_model.definitions.find(&:group?)
     assert(box_definition.group?)
   end
 
   def test_guid
-    assert_equal('0BRlipAQn5NfsR9CLTgK7v', @definition.guid)
+    assert_equal(Fixtures.heather_guid, @definition.guid)
   end
 
   def test_image?

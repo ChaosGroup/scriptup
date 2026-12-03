@@ -10,7 +10,6 @@ GEM
     rake (13.2.1)
     rake-compiler (1.2.7)
       rake
-    rubyzip (2.3.2)
 
 PLATFORMS
   arm64-darwin-23
@@ -20,7 +19,6 @@ DEPENDENCIES
   minitest
   rake
   rake-compiler
-  rubyzip (~> 2.3)
   scriptup!
 
 RUBY VERSION

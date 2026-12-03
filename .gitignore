@@ -1,6 +1,5 @@
 .DS_Store
-sketchup-sdk-*
-test-resources
+sketchup-sdk
 tmp
 *.o
 *.bundle

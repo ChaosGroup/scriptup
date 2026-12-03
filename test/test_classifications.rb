@@ -3,7 +3,7 @@ require_relative 'helper'
 class TestClassifications < Minitest::Test
   UNSUPPORTED = %i[unload_schema].freeze # no C API
 
-  # Schema files aren't in test-resources; use a local SketchUp install when present.
+  # Schema files aren't generated; use a local SketchUp install when present.
   SCHEMA = Dir.glob(File.join(Dir.home, 'Library/Application Support/SketchUp */SketchUp/Classifications/IFC 2x3.skc')).first
 
   def setup
